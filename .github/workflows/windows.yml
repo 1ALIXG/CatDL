@@ -27,8 +27,8 @@ jobs:
         variant:
           - arch: x64
             runner: windows-2025-vs2026
-            subsys: mingw64
-            type: x86_64
+            subsys: ucrt64
+            type: ucrt-x86_64
             ffmpeg: win64
             deno: x86_64
             ytdlp: ""
