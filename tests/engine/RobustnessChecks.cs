@@ -21,18 +21,18 @@ internal static class RobustnessChecks
 {
     public static async Task RunAsync(IConfigurationService config, ITranslationService translator, string root)
     {
-        Require(LaunchUrlParser.FromCommandLine("\"C:\\Program Files\\BearDL.exe\" \"parabolic://example.com/watch?v=1&x=%26#part\"")?.AbsoluteUri
+        Require(LaunchUrlParser.FromCommandLine("\"C:\\Program Files\\CatDL.exe\" \"parabolic://example.com/watch?v=1&x=%26#part\"")?.AbsoluteUri
             == "https://example.com/watch?v=1&x=%26#part", "Redirected quoted URL preserves query and fragment");
         Require(LaunchUrlParser.Parse("parabolic://http/example.com/watch?v=1&x=%26#part")?.AbsoluteUri
             == "http://example.com/watch?v=1&x=%26#part", "Protocol parser preserves plain http scheme");
         Require(LaunchUrlParser.Parse("parabolic://https/example.com/watch?v=1")?.AbsoluteUri
             == "https://example.com/watch?v=1", "Protocol parser preserves explicit https scheme");
         Require(LaunchUrlParser.Parse("PARABOLIC://example.com/watch")?.Scheme == "https", "Protocol parsing is case insensitive");
-        Require(LaunchUrlParser.FromCommandLine("\"C:\\Program Files\\BearDL.exe\" --portable") is null, "Ordinary reactivation is not a URL");
+        Require(LaunchUrlParser.FromCommandLine("\"C:\\Program Files\\CatDL.exe\" --portable") is null, "Ordinary reactivation is not a URL");
         Require(LaunchUrlParser.Parse("javascript:alert(1)") is null, "Unsupported launch scheme rejected");
         var batch = Path.Combine(root, "batch.txt");
-        Require(LaunchUrlParser.FromCommandLine($"\"C:\\BearDL.exe\" \"{new Uri(batch).AbsoluteUri}\"")?.IsFile == true, "Command line parser accepts file:// URI");
-        Require(LaunchUrlParser.FromCommandLine($"\"C:\\BearDL.exe\" \"{batch}\"")?.LocalPath == Path.GetFullPath(batch), "Command line parser accepts .txt batch path");
+        Require(LaunchUrlParser.FromCommandLine($"\"C:\\CatDL.exe\" \"{new Uri(batch).AbsoluteUri}\"")?.IsFile == true, "Command line parser accepts file:// URI");
+        Require(LaunchUrlParser.FromCommandLine($"\"C:\\CatDL.exe\" \"{batch}\"")?.LocalPath == Path.GetFullPath(batch), "Command line parser accepts .txt batch path");
 
         var configStore = new ConcurrentDictionary<string, object?>();
         var writableConfig = Proxy.Create<IConfigurationService>((method, values) =>
@@ -248,8 +248,8 @@ internal static class RobustnessChecks
         }
 
         // Real database and RecoveryService, including rollback and reopening from disk.
-        var name = "BearDL.RecoveryChecks." + Guid.NewGuid().ToString("N");
-        var app = new AppInfo("org.beardl.recoverychecks", name, "Recovery checks");
+        var name = "CatDL.RecoveryChecks." + Guid.NewGuid().ToString("N");
+        var app = new AppInfo("org.catdl.recoverychecks", name, "Recovery checks");
         var secret = Proxy.Create<ISecretService>((_, _) => throw new InvalidOperationException("No system keyring in tests"));
         var folder = Path.Combine(UserDirectories.Config, name);
         try

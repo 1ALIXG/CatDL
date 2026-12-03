@@ -221,7 +221,7 @@ public sealed partial class MainWindow : Window
         var pasteAccelerator = new KeyboardAccelerator { Key = VirtualKey.V, Modifiers = VirtualKeyModifiers.Control };
         pasteAccelerator.Invoked += PasteAccelerator_Invoked;
         MainGrid.KeyboardAccelerators.Add(pasteAccelerator);
-        // Offer a copied link when the user comes back to BearDL or copies while it is focused.
+        // Offer a copied link when the user comes back to CatDL or copies while it is focused.
         Activated += (_, args) =>
         {
             if (args.WindowActivationState != WindowActivationState.Deactivated)
@@ -260,7 +260,7 @@ public sealed partial class MainWindow : Window
                     {
                         new TextBlock()
                         {
-                            Text = _translationService._("Videos on YouTube and other sites may be subject to DMCA protection. The authors of BearDL do not endorse, and are not responsible for, the use of this application in means that will violate these laws."),
+                            Text = _translationService._("Videos on YouTube and other sites may be subject to DMCA protection. The authors of CatDL do not endorse, and are not responsible for, the use of this application in means that will violate these laws."),
                             TextWrapping = TextWrapping.WrapWholeWords
                         },
                         checkBox
@@ -283,7 +283,7 @@ public sealed partial class MainWindow : Window
             if (await DialogQueueHelper.ShowConfirmAsync(
                     MainGrid.XamlRoot,
                     _translationService._("Recover Downloads?"),
-                    _translationService._("There are downloads available to recover from when BearDL crashed. Would you like to download them again?"),
+                    _translationService._("There are downloads available to recover from when CatDL crashed. Would you like to download them again?"),
                     _translationService._("Yes"),
                     _translationService._("No"),
                     MainGrid.FlowDirection,
@@ -331,7 +331,7 @@ public sealed partial class MainWindow : Window
             {
                 if (await DialogQueueHelper.ShowConfirmAsync(
                         MainGrid.XamlRoot,
-                        _appInfo.ShortName ?? "BearDL",
+                        _appInfo.ShortName ?? "CatDL",
                         _translationService._("There are downloads still in progress. Would you like to stop them and exit?"),
                         _translationService._("Yes"),
                         _translationService._("No"),

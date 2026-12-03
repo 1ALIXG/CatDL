@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-namespace BearDL.Tests;
+namespace CatDL.Tests;
 
 public static class ResourceChecks
 {

@@ -17,7 +17,7 @@ async function openParabolicUrl(url, tabId) {
     // Keep the original tab: the user may switch tabs while storage is loading.
     await browser.tabs.update(tabId, { url: schemeUrl });
   } catch (error) {
-    console.error('Unable to send link to BearDL:', error);
+    console.error('Unable to send link to CatDL:', error);
   }
 }
 
@@ -26,7 +26,7 @@ async function updateContextMenu() {
     await browser.contextMenus.removeAll();
     const settings = await browser.storage.sync.get('showContextMenu');
     if (settings.showContextMenu !== false) {
-      browser.contextMenus.create({ id: 'openParabolicLink', title: 'Open link in BearDL', contexts: ['link', 'page'] });
+      browser.contextMenus.create({ id: 'openParabolicLink', title: 'Open link in CatDL', contexts: ['link', 'page'] });
     }
   } catch (error) {
     console.error('Unable to update context menu:', error);

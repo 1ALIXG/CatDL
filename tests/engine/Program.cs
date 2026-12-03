@@ -28,7 +28,7 @@ if (args.Length > 0 && args[0] == "--child")
             Console.WriteLine("[info] burst line " + i);
         }
         await File.WriteAllTextAsync(path, "media");
-        Console.WriteLine("__BEARDL_FILE__" + path);
+        Console.WriteLine("__CATDL_FILE__" + path);
         return;
     }
     await File.WriteAllTextAsync(path, "media");
@@ -40,12 +40,12 @@ if (args.Length > 0 && args[0] == "--child")
     {
         for (var i = 0; i < 500; i++) { Console.WriteLine("output " + i); }
     }));
-    Console.WriteLine("__BEARDL_FILE__" + path);
+    Console.WriteLine("__CATDL_FILE__" + path);
     Console.Error.WriteLine("trailing diagnostic");
     return;
 }
 
-var root = Path.Combine(Path.GetTempPath(), "beardl-engine-" + Guid.NewGuid());
+var root = Path.Combine(Path.GetTempPath(), "catdl-engine-" + Guid.NewGuid());
 Directory.CreateDirectory(root);
 try
 {

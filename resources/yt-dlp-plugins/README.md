@@ -20,7 +20,7 @@ explicitly; this is not a general browser, login or regional-access solution.
 The plugin is copied to all platforms by the existing plugin packaging targets.
 Tests in `tests/plugins/test_cookie_challenge.py` run with the existing checks.
 
-## BearDL subtitle extraction
+## CatDL subtitle extraction
 
 `xhamster_subtitles` extends the built-in yt-dlp extractor using player metadata
 already downloaded during discovery. Original tracks appear under `subtitles`;

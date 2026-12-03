@@ -48,15 +48,15 @@ public static partial class Program
     {
         if (!args.Contains("--portable", StringComparer.OrdinalIgnoreCase))
         {
-            return "BearDL.Main";
+            return "CatDL.Main";
         }
         var processPath = Environment.ProcessPath;
         if (string.IsNullOrEmpty(processPath))
         {
-            return "BearDL.Portable";
+            return "CatDL.Portable";
         }
         var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(processPath).ToUpperInvariant())))[..16];
-        return $"BearDL.Portable.{hash}";
+        return $"CatDL.Portable.{hash}";
     }
 
     private static void InstanceActivated(object? sender, AppActivationArguments args)

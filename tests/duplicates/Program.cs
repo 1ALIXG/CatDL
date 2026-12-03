@@ -36,7 +36,7 @@ try
     Check("https://example.com/video shared description".TryExtractHttpUri(out var leadingUri) && leadingUri.AbsoluteUri == "https://example.com/video", "Leading URL excludes share description");
     Check("https://example.com/a%20b".TryExtractHttpUri(out var escapedUri) && escapedUri.AbsoluteUri == "https://example.com/a%20b", "Encoded spaces remain part of the URL");
     Console.WriteLine("Duplicate download checks passed (15 scenarios).");
-    BearDL.Tests.ResourceChecks.Run();
+    CatDL.Tests.ResourceChecks.Run();
 }
 finally
 {

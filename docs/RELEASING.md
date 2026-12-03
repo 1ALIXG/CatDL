@@ -1,34 +1,34 @@
-# BearDL releases
+# CatDL releases
 
 Read [CURRENT_TASK.md](CURRENT_TASK.md) first. It owns the current release, CI links,
 and user acceptance status; historical failures do not reopen resolved issues. The user requires all new
 edits to stay local until explicitly asking for a commit. Do not interpret this
 release guide as authorization to commit, push, install tools, or start a build.
-When delivery is authorized, use `2-sa/BearDL` and the user's chosen `main` branch.
+When delivery is authorized, use `1ALIXG/CatDL` and the user's chosen `main` branch.
 Keep SDKs, build tools, dependencies, and certificate setup on GitHub runners.
 Ask and wait for explicit permission before downloading or installing software
 on the user's device; a build request does not grant that permission.
 
-`.github/workflows/release.yml` builds and publishes only when **Build and release BearDL** is explicitly run manually. Pushes to `main` run the focused download/subtitle checks instead of packaging all platforms. Temporary uploads retain files for one day; published Releases remain the durable download channel.
+`.github/workflows/release.yml` builds and publishes only when **Build and release CatDL** is explicitly run manually. Pushes to `main` run the focused download/subtitle checks instead of packaging all platforms. Temporary uploads retain files for one day; published Releases remain the durable download channel.
 Pull request checks and standalone platform workflows produce artifacts only.
 
 ## Windows download before release publication
 
-Windows jobs upload `BearDLSetup-x64` and `BearDLSetup-arm64` artifacts as soon as
+Windows jobs upload `CatDLSetup-x64` and `CatDLSetup-arm64` artifacts as soon as
 their packaging completes. They can be downloaded while Linux or macOS jobs are
 still running; there is no need to wait for the final release job.
 
 Get the artifact IDs with:
 
 ```powershell
-gh api repos/2-sa/BearDL/actions/runs/RUN_ID/artifacts
+gh api repos/1ALIXG/CatDL/actions/runs/RUN_ID/artifacts
 ```
 
 Give the verified link
-`https://github.com/2-sa/BearDL/actions/runs/RUN_ID/artifacts/ARTIFACT_ID`.
+`https://github.com/1ALIXG/CatDL/actions/runs/RUN_ID/artifacts/ARTIFACT_ID`.
 Explain that this downloads a ZIP containing the EXE, rather than presenting it
 as a direct EXE link. For a published release, use the verified tag-specific
-`https://github.com/2-sa/BearDL/releases/download/VERSION/BearDLSetup-x64.exe`
+`https://github.com/1ALIXG/CatDL/releases/download/VERSION/CatDLSetup-x64.exe`
 link. Check that it belongs to the commit containing the requested fix; the
 `latest` URL can still point to an older build until publication finishes.
 
@@ -43,14 +43,14 @@ Publication runs only when all Windows, macOS, and Linux builds succeed. The
 workflow creates a numeric tag pointing to the built commit and publishes these
 assets together:
 
-- `BearDLSetup-x64.exe`, `BearDLSetup-arm64.exe`
-- `BearDLPortable-x64.zip`, `BearDLPortable-arm64.zip`
-- `BearDL-macOS-x64.zip`, `BearDL-macOS-arm64.zip`
-- `BearDL-macOS-x64.dmg`, `BearDL-macOS-arm64.dmg`
-- `BearDL-linux-x86_64.flatpak`, `BearDL-linux-aarch64.flatpak`
+- `CatDLSetup-x64.exe`, `CatDLSetup-arm64.exe`
+- `CatDLPortable-x64.zip`, `CatDLPortable-arm64.zip`
+- `CatDL-macOS-x64.zip`, `CatDL-macOS-arm64.zip`
+- `CatDL-macOS-x64.dmg`, `CatDL-macOS-arm64.dmg`
+- `CatDL-linux-x86_64.flatpak`, `CatDL-linux-aarch64.flatpak`
 - `SHA256SUMS.txt`
 
-The Windows updater checks published releases in `2-sa/BearDL`, selects the
+The Windows updater checks published releases in `1ALIXG/CatDL`, selects the
 matching `setup-x64.exe` or `setup-arm64.exe` suffix, and checks the GitHub asset
 digest. Keep installer filenames stable. Dependency updates still use their own
 upstream projects. Draft releases and Actions artifacts are not application updates.
@@ -68,8 +68,8 @@ permissions and contain the app and dependencies; builds target macOS 15 or late
 The macOS workflow also creates compressed read-only DMGs with an Applications
 shortcut for drag-and-drop installation. It verifies the disk image, mounts it
 read-only, and checks the bundled app's signature before uploading both the DMG
-and ZIP. Apple Silicon users should select `BearDL-macOS-arm64.dmg`; Intel users
-should select `BearDL-macOS-x64.dmg`. Changing the package format does not fix or
+and ZIP. Apple Silicon users should select `CatDL-macOS-arm64.dmg`; Intel users
+should select `CatDL-macOS-x64.dmg`. Changing the package format does not fix or
 verify startup crashes.
 
 The macOS app is ad-hoc signed, not Apple-notarized. Flatpak requires its referenced

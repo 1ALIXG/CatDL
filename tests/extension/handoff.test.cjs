@@ -73,10 +73,10 @@ for (const target of ['chrome', 'firefox']) {
     assert.equal(calls.length, 2, 'Repeated clicks must not silently drop the same URL');
   });
 
-  test(`${target}: options page and manifest use updated settings API and BearDL homepage`, async () => {
+  test(`${target}: options page and manifest use updated settings API and CatDL homepage`, async () => {
     const folder = path.join(__dirname, '../../extension', target);
     const manifest = JSON.parse(fs.readFileSync(path.join(folder, 'manifest.json'), 'utf8'));
-    assert.equal(manifest.homepage_url, 'https://github.com/2-sa/BearDL');
+    assert.equal(manifest.homepage_url, 'https://github.com/1ALIXG/CatDL');
 
     const docListeners = {};
     const elements = {

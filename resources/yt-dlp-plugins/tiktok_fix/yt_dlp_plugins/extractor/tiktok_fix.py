@@ -29,7 +29,7 @@ def _with_blockbuster_kwargs(kwargs):
     return merged
 
 
-class TikTokFixIE(TikTokIE, plugin_name='beardl_tiktok'):
+class TikTokFixIE(TikTokIE, plugin_name='catdl_tiktok'):
     _VALID_URL = r'https?://www\.tiktokv?\.com/(?:embed|(?:share|@(?P<user_id>[\w\.-]+)?)/video)/(?P<id>\d+)'
     _EMBED_REGEX = [rf'<(?:script|iframe)[^>]+\bsrc=(["\'])(?P<url>{_VALID_URL})']
 
@@ -37,11 +37,11 @@ class TikTokFixIE(TikTokIE, plugin_name='beardl_tiktok'):
         return super()._download_webpage_handle(*args, **_with_blockbuster_kwargs(kwargs))
 
 
-class TikTokUserFixIE(TikTokUserIE, plugin_name='beardl_tiktok'):
+class TikTokUserFixIE(TikTokUserIE, plugin_name='catdl_tiktok'):
     def _download_webpage_handle(self, *args, **kwargs):
         return super()._download_webpage_handle(*args, **_with_blockbuster_kwargs(kwargs))
 
 
-class TikTokLiveFixIE(TikTokLiveIE, plugin_name='beardl_tiktok'):
+class TikTokLiveFixIE(TikTokLiveIE, plugin_name='catdl_tiktok'):
     def _download_webpage_handle(self, *args, **kwargs):
         return super()._download_webpage_handle(*args, **_with_blockbuster_kwargs(kwargs))

@@ -5,7 +5,7 @@ from yt_dlp.utils import url_or_none
 __all__ = []
 
 
-class XHamsterSubtitlesIE(XHamsterIE, plugin_name='beardl_subtitles'):
+class XHamsterSubtitlesIE(XHamsterIE, plugin_name='catdl_subtitles'):
     def _parse_json(self, *args, **kwargs):
         data = super()._parse_json(*args, **kwargs)
         # Reuse the player data already parsed by the built-in extractor.
@@ -15,13 +15,13 @@ class XHamsterSubtitlesIE(XHamsterIE, plugin_name='beardl_subtitles'):
             subtitles = settings.get('subtitles') if isinstance(settings, dict) else None
             tracks = subtitles.get('tracks') if isinstance(subtitles, dict) else None
             if isinstance(tracks, list):
-                self._beardl_subtitle_tracks = tracks
+                self._catdl_subtitle_tracks = tracks
         return data
 
     def _real_extract(self, url):
-        self._beardl_subtitle_tracks = []
+        self._catdl_subtitle_tracks = []
         info = super()._real_extract(url)
-        for track in self._beardl_subtitle_tracks:
+        for track in self._catdl_subtitle_tracks:
             if not isinstance(track, dict):
                 continue
             language, urls = track.get('lang'), track.get('urls')

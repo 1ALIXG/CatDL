@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Nickvision.Desktop.Application;
 using Nickvision.Desktop.Filesystem;
@@ -31,9 +31,9 @@ public static class HostApplicationBuilderExtensions
                 - Fixed an issue where dependencies were missing from the macOS bundle
                 - Updated bundled deno
                 """,
-                SourceRepository = new Uri("https://github.com/2-sa/BearDL"),
-                IssueTracker = new Uri("https://github.com/2-sa/BearDL/issues/new"),
-                DiscussionsForum = new Uri("https://github.com/2-sa/BearDL/discussions"),
+                SourceRepository = new Uri("https://github.com/1ALIXG/CatDL"),
+                IssueTracker = new Uri("https://github.com/1ALIXG/CatDL/issues/new"),
+                DiscussionsForum = new Uri("https://github.com/1ALIXG/CatDL/discussions"),
                 IsPortable = OperatingSystem.IsWindows() && args.Contains("--portable")
             };
             builder.Properties.Add("AppInfo", appInfo);

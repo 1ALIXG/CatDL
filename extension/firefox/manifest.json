@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "BearDL Extension",
+  "name": "CatDL Extension",
   "version": "1.5",
-  "description": "Opens specified links in BearDL for download",
+  "description": "Opens specified links in CatDL for download",
   "author": "NickvisionApps & OwlRoyalty",
-  "homepage_url": "https://github.com/2-sa/BearDL",
+  "homepage_url": "https://github.com/1ALIXG/CatDL",
   "browser_specific_settings": {
   "gecko": {
     "id": "addon@nickvision.org",
@@ -40,14 +40,14 @@
         "default": "Alt+P",
         "mac": "Alt+P"
       },
-      "description": "Opens current tab in BearDL."
+      "description": "Opens current tab in CatDL."
     },
     "open-parabolic-options": {
       "suggested_key": {
         "default": "Alt+O",
         "mac": "Alt+O"
       },
-      "description": "Opens BearDL Options page."
+      "description": "Opens CatDL Options page."
     }
   }
 }

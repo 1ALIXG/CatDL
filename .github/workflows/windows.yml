@@ -14,8 +14,8 @@ permissions:
   contents: read
 env:
   PROJECT_NAME: Nickvision.Parabolic.WinUI
-  INSTALLER_NAME: BearDLSetup
-  SHORT_NAME: Parabolic
+  INSTALLER_NAME: CatDLSetup
+  SHORT_NAME: CatDL
   RELEASE_VERSION: ${{ inputs.release_version || '2026.5.0' }}
 jobs:
   winui-windows:
@@ -118,5 +118,5 @@ jobs:
         with:
           retention-days: 1
           path: ${{ github.workspace }}/portable
-          name: BearDLPortable-${{ matrix.variant.arch }}
+          name: CatDLPortable-${{ matrix.variant.arch }}
           if-no-files-found: error

@@ -1,10 +1,40 @@
 # الحالة الحالية وخطوات الاستمرار
 
-آخر تحديث: 2026-11-16، بتوقيت الرياض. هذه الوثيقة هي المرجع الموحد للحالة والتسليم؛ دُمجت فيها تفاصيل وثيقة التسليم المؤرخة لتجنب تكرار المعلومات وتناقض حالتها.
+آخر تحديث: 2026-12-03، بتوقيت الرياض. هذه الوثيقة هي المرجع الموحد للحالة والتسليم؛ دُمجت فيها تفاصيل وثيقة التسليم المؤرخة لتجنب تكرار المعلومات وتناقض حالتها.
 
-## الطلب الحالي: إيقاف إنشاء ملفات `.description` تلقائيًا مع التنزيلات (macOS والمشترك)
+## الطلب الحالي: تغيير اسم البرنامج وهويته البصرية إلى `CatDL` والرفع إلى `origin/main`
 
-- **الإذن والحالة:** أذن المستخدم برفع التعديلات إلى `origin/main` لتشغيل فحوص CI وبناء تحديث لنسخة الماك (دون تثبيت أدوات محلية).
+- **الإذن والحالة:** طلب المستخدم «غير اسم البرنامج الى CatDL» عبر `/swarm`، ثم اختار صراحةً تصميم شعار وأيقونات وبانر جديدة لـ`CatDL` أولًا ثم عمل commit والرفع إلى `origin/main` (دون تشغيل مسار الإصدار تلقائيًا).
+- **ما تغيّر:**
+  - **الهوية البصرية الجديدة (26 ملفًا):**
+    - تصميم شعار `CatDL` جديد (قط بأسلوب حديث مع سماعات وسهم تنزيل قرمزي) وتوليد [`CatDL-Logo.png`](../Nickvision.Parabolic.WinUI/Assets/CatDL-Logo.png) و[`org.nickvision.tubeconverter.png`](../resources/org.nickvision.tubeconverter.png) و[`org.nickvision.tubeconverter-devel.png`](../resources/org.nickvision.tubeconverter-devel.png) (`256×256`)، وملفات `.ico` متعددة المقاسات (7 إطارات من `16×16` إلى `256×256`)، وأيقونات إضافتَي Chrome وFirefox (`16/19/32/38/48/128` + `favicon.ico`).
+    - تصميم بانر `CatDL` جديد (`2400×800`) لـ[`resources/banner.png`](../resources/banner.png) و[`resources/banner-snap.png`](../resources/banner-snap.png) و[`extension/resources/banner.png`](../extension/resources/banner.png).
+    - تحديث الأيقونات المتجهة [`org.nickvision.tubeconverter.svg`](../resources/org.nickvision.tubeconverter.svg) و[`org.nickvision.tubeconverter-devel.svg`](../resources/org.nickvision.tubeconverter-devel.svg) و[`org.nickvision.tubeconverter-symbolic.svg`](../resources/org.nickvision.tubeconverter-symbolic.svg) برسم هندسي لرأس قط وسهم تنزيل.
+  - **النواة والواجهتان (`Shared` / `WinUI` / `GNOME`):**
+    - تحديث `_appInfo.ShortName = "CatDL"` في [`MainWindowController.cs`](../Nickvision.Parabolic.Shared/Controllers/MainWindowController.cs)، وروابط المستودع والتحديثات (`SourceRepository`، `IssueTracker`، `DiscussionsForum`) إلى `https://github.com/1ALIXG/CatDL` في [`HostApplicationBuilderExtensions.cs`](../Nickvision.Parabolic.Shared/Helpers/HostApplicationBuilderExtensions.cs).
+    - تحديث علامة مسار الملف النهائي `__BEARDL_FILE__` إلى `__CATDL_FILE__` في [`Download.cs`](../Nickvision.Parabolic.Shared/Models/Download.cs) و[`YtdlpExecutableService.cs`](../Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs) و[`tests/engine/Program.cs`](../tests/engine/Program.cs).
+    - تحديث نصوص الواجهة، وعنوان «عن البرنامج»، وحقوق النشر، ومعرّفات النسخة الواحدة (`CatDL.Main` / `CatDL.Portable`) في `WinUI` و`GNOME`، وتحديث مراجع `CatDL-Logo.png` في XAML.
+  - **التغليف ومسارات CI:**
+    - تحديث [`inno/setup.iss`](../inno/setup.iss) (`CatDLSetup-{#InstallerArch}` ورابط `1ALIXG/CatDL` وتنظيف اختصارات `BearDL.lnk` القديمة أثناء الترقية)، وملفات Linux (`desktop.in` و`metainfo.xml`)، وحزمة macOS (`APP_NAME="CatDL"` في `publish-and-package.sh`)، ومسارات GitHub Actions (`windows.yml` و`macos.yml` و`flatpak.yml` و`release.yml` مع إبقاء `retention-days: 1`).
+  - **إضافة المتصفح، إضافات `yt-dlp`، والاختبارات:**
+    - تحديث Chrome وFirefox (`manifest.json`، `options.html`، `background.js`، `extension/README.md`) إلى `CatDL` و`https://github.com/1ALIXG/CatDL` مع الحفاظ على بروتوكول `parabolic://` ومعرّف القائمة `openParabolicLink`.
+    - تحديث أسماء مستخرجات `yt-dlp` (`catdl_subtitles`، `catdl_cookie_challenge`، `catdl_tiktok`) واختبارات `tests/extension/` و`tests/duplicates/` و`tests/engine/` و`tests/windows/`.
+  - **الترجمات والوثائق النشطة:**
+    - تحديث `BearDL` إلى `CatDL` في [`resources/po/parabolic.pot`](../resources/po/parabolic.pot) وجميع ملفات `resources/po/*.po` الـ47 (469 استبدالًا)، مع الإبقاء على `translation-credits` فارغًا في `ar.po`.
+    - تحديث الوثائق النشطة (`README.md`، `CONTRIBUTING.md`، `AGENTS.md`، `PROJECT_MAP.md`، `docs/RELEASING.md`) مع الحفاظ على السجلات التاريخية.
+- **المعرّفات الموروثة المحفوظة للتوافق:**
+  - أُبقي على `Nickvision.Parabolic.*`، و`org.nickvision.tubeconverter`، و`AppInfo("org.nickvision.tubeconverter", "Nickvision Parabolic", "Parabolic")` (للحفاظ على نطاق الترجمة `parabolic.mo` ومجلد التخزين)، و`AppId` ومجلد التثبيت وبروتوكول `parabolic://` في `inno/setup.iss`، ومفاتيح فرش/أنماط XAML الداخلية (`Bear*Brush`) لتجنب كسر الموارد عند التشغيل.
+- **التحقق المنفّذ وحدوده:**
+  - نجح `git diff --check` وفحص عدم بقاء مراجع نشطة لـ`BearDL` أو `2-sa` خارج السجل التاريخي وأسطر حذف اختصارات `BearDL.lnk`.
+  - نجح `node --test tests/extension/handoff.test.cjs` (4/4) و`node --test .github/scripts/artifact-policy.test.cjs` (7/7).
+  - نجح `dotnet run --project tests/duplicates/DuplicateDownloadChecks.csproj --configuration Release` (15 سيناريو + فحص الموارد) و`dotnet run --project tests/engine/EngineChecks.csproj --configuration Release` (جميع فحوص المحرك والاستعادة الـ15).
+  - نجح تحليل XML/XAML وSVG وJSON وفحص أبعاد وإطارات جميع الأصول البصرية الـ26 والتحقق البنيوي من جميع ملفات `resources/po/*.po` و`parabolic.pot` وفحص `py_compile` لإضافات `yt-dlp`.
+  - **غير مُتحقّق بعد:** فحوص CI بعد الرفع (`plugins.yml`، `spelling.yml`، `artifact-maintenance.yml`)، وبناء حزم Windows/macOS/Linux عند تشغيل إصدار، والقبول البصري والتجربة الفعلية بعد التثبيت.
+- **الخطوة التالية:** متابعة فحوص CI على `origin/main`، وانتظار إذن المستخدم إذا أراد تشغيل مسار الإصدار (`release.yml`) لنشر حزم `CatDL`.
+
+## طلب سابق: إيقاف إنشاء ملفات `.description` تلقائيًا مع التنزيلات (macOS والمشترك)
+
+- **الإذن والحالة:** رُفعت التعديلات سابقًا في الكوميت `265a85c` على `origin/main`.
 - **السبب الجذري المشخّص:**
   1. **خلل في واجهة macOS/GTK ([`AddDownloadDialog.cs`](../Nickvision.Parabolic.GNOME/Views/AddDownloadDialog.cs#L294-L298)):** في `DownloadPlaylistAsync` كان المعامل `exportDescription` يمرّر `_playlistExportM3URow!.Active` خطأً بدل `_playlistExportDescriptionRow!.Active`، فكان تفعيل تصدير قائمة M3U يفعل `ExportDescription` قسرًا ويتجاهل مفتاح «تصدير الوصف إلى ملف».
   2. **التذكّر التلقائي والتنزيل السريع ([`AddDownloadDialogController.cs`](../Nickvision.Parabolic.Shared/Controllers/AddDownloadDialogController.cs)):** كان المُتحكّم يحفظ `PreviousExportDescription` في الإعدادات (`"ExportDescription"`) ويعيد قراءته في كل نافذة تنزيل جديدة وفي `AddFastDownloadsAsync` (الذي لا يعرض خيارًا لتعطيله)، فيستمر تمرير `--write-description` لـ`yt-dlp` مع كل تنزيل لاحق.

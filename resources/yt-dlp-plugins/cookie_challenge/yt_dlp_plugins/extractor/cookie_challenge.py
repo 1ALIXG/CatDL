@@ -68,7 +68,7 @@ def solve_cookie(page):
     return None
 
 
-class PornHubChallengeIE(PornHubIE, plugin_name='beardl_cookie_challenge'):
+class PornHubChallengeIE(PornHubIE, plugin_name='catdl_cookie_challenge'):
     def _download_webpage_handle(self, *args, **kwargs):
         # Replace the upstream base method's PhantomJS fallback only. Requests
         # still use yt-dlp's cookies, proxy, TLS and browser impersonation.

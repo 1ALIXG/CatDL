@@ -1,6 +1,6 @@
 # Installer translations
 
-For BearDL build and delivery rules, see [RELEASING.md](../../docs/RELEASING.md).
+For CatDL build and delivery rules, see [RELEASING.md](../../docs/RELEASING.md).
 Current release and acceptance status are recorded in
 [CURRENT_TASK.md](../../docs/CURRENT_TASK.md); historical Windows build failures
 are not current installer defects.

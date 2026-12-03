@@ -57,7 +57,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Image Width="64" Height="64" FlowDirection="LeftToRight" Source="/Assets/BearDL-Logo.png"/>
+                                <Image Width="64" Height="64" FlowDirection="LeftToRight" Source="/Assets/CatDL-Logo.png"/>
                                 <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center">
                                     <TextBlock x:Name="LblAppName" Style="{StaticResource PageHeadingStyle}"/>
                                     <Border Style="{StaticResource InsetSurfaceStyle}" Padding="8,4" HorizontalAlignment="Left">

@@ -1,8 +1,8 @@
-# BearDL Repository Guidelines
+# CatDL Repository Guidelines
 
 ## Start here
 
-This is the inner Git repository. When starting from the outer workspace, enter `BearDL/` before Git commands. Use repository-relative paths in documentation; do not include personal device paths.
+This is the inner Git repository. When starting from the outer workspace, enter `CatDL/` before Git commands. Use repository-relative paths in documentation; do not include personal device paths.
 
 Read these documents in order:
 
@@ -15,7 +15,7 @@ Inspect `git status --short`, `git diff`, branch, remotes, and relevant CI resul
 
 ## Authorization and delivery
 
-Keep changes local until the user explicitly authorizes a commit or delivery. Do not commit, push, or start a distributable build on your own. A previous authorized delivery does not authorize unrelated later changes. When delivery is authorized, use `origin` (`2-sa/BearDL`) and `main` unless the user chooses another target.
+Keep changes local until the user explicitly authorizes a commit or delivery. Do not commit, push, or start a distributable build on your own. A previous authorized delivery does not authorize unrelated later changes. When delivery is authorized, use `origin` (`1ALIXG/CatDL`) and `main` unless the user chooses another target.
 
 Ask and wait before downloading or installing software, SDKs, runtimes, build tools, or development certificates on the user's device. A build request does not grant installation permission. Prefer existing tools for lightweight checks and GitHub Actions for dependency setup, application builds, and packaging. Do not run local application builds unless requested.
 
@@ -23,7 +23,7 @@ Ask and wait before downloading or installing software, SDKs, runtimes, build to
 
 ## Repository identity and architecture
 
-[BearDL](https://github.com/2-sa/BearDL) forks [NickvisionApps/Parabolic](https://github.com/NickvisionApps/Parabolic). Target this fork by default and retain upstream attribution. Existing `Nickvision.Parabolic.*` and application identifiers are inherited; renaming them can affect resources, storage, launch protocols, and packaging.
+[CatDL](https://github.com/1ALIXG/CatDL) forks [NickvisionApps/Parabolic](https://github.com/NickvisionApps/Parabolic). Target this fork by default and retain upstream attribution. Existing `Nickvision.Parabolic.*` and application identifiers are inherited; renaming them can affect resources, storage, launch protocols, and packaging.
 
 The fork aims for native Arabic wording and complete RTL behavior while preserving English layouts. Translation alone does not satisfy that goal.
 

@@ -154,7 +154,7 @@ public class YtdlpExecutableService : DependencyExecutableService, IYtdlpExecuta
             "--output",
             $"chapter:%(section_number)03d - {downloadOptions.SaveFilename}.%(ext)s",
             "--print",
-            "after_move:__BEARDL_FILE__%(filepath)s"
+            "after_move:__CATDL_FILE__%(filepath)s"
         };
         if (downloadOptions.RequiresPlaylistItems && downloadOptions.PlaylistPosition != -1)
         {

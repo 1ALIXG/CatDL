@@ -34,7 +34,7 @@ success "Changed to script directory: $SCRIPT_DIR"
 # Load variables
 info "Loading variables..."
 APP_ID="org.nickvision.tubeconverter"
-APP_NAME="BearDL"
+APP_NAME="CatDL"
 PROJECT="Nickvision.Parabolic.GNOME"
 RUNTIME="$1"
 RELEASE_VERSION="${RELEASE_VERSION:-2026.5.0}"

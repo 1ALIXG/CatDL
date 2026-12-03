@@ -304,7 +304,7 @@ public partial class Download : IDisposable
 
     private void Process_StandardOutputReceived(object? sender, DataReceivedEventArgs e)
     {
-        const string prefix = "__BEARDL_FILE__";
+        const string prefix = "__CATDL_FILE__";
         if (e.Data?.StartsWith(prefix, StringComparison.Ordinal) == true)
         {
             _finalPath = e.Data[prefix.Length..];

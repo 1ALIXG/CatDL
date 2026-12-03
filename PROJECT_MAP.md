@@ -22,7 +22,7 @@
 - `L10N-01`: بدء التطبيق → تهيئة AppInfo → TranslationService يشتق المجال
   من EnglishShortName → اكتشاف مجلدات اللغات → تحميل العربية من `ar/parabolic.mo`.
 - النتيجة المطلوبة: ظهور العربية في قائمة اللغات وقراءة ترجماتها، مع بقاء
-  اسم العرض BearDL. اختلاف مجال التهيئة عن اسم ملف MO يجعل اللغات غير مكتشفة.
+  اسم العرض CatDL. اختلاف مجال التهيئة عن اسم ملف MO يجعل اللغات غير مكتشفة.
 - `THEME-01`: بدء التطبيق أو تغيير السمة في الإعدادات (`Light` / `Dark` / `System`) → `MainWindow.ApplyTheme()`
   يضبط `PreferredTheme` لشريط العنوان و`RequestedTheme` على `WindowRoot` (`Window.Content`)
   و`MainGrid` معًا → تحدّث `MicaBackdrop` و`PopupRoot` خلفية النافذة والقوائم المنبثقة
@@ -47,7 +47,7 @@
 - `resources/po/POTFILES` يشمل مساعد إعدادات التصميم؛ يفحص
   `tests/windows/Verify-TranslationCatalogs.ps1` وجود ترجماته العربية في ناتج MO المنشور.
 - `HostApplicationBuilderExtensions.cs` في Shared يهيئ الهوية الداخلية الثابتة.
-- `MainWindowController.cs` يضبط ShortName الظاهر إلى BearDL؛ لا يغيّر EnglishShortName.
+- `MainWindowController.cs` يضبط ShortName الظاهر إلى CatDL؛ لا يغيّر EnglishShortName.
 - `Nickvision.Common.targets` يولد الكتالوجات للواجهتين.
 - `tests/windows/Verify-TranslationCatalogs.ps1` يطابق المجال مع كل ملفات اللغات
   المنشورة ويقرأ وجود ترجمة عربية؛ يعمل بعد Publish وقبل إنشاء المثبّت على Actions.

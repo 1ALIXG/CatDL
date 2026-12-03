@@ -10,7 +10,7 @@ internal static class ClipboardProgram
     [STAThread]
     private static void Main()
     {
-        var directory = Path.Combine(Path.GetTempPath(), "BearDL-clipboard-" + Guid.NewGuid());
+        var directory = Path.Combine(Path.GetTempPath(), "CatDL-clipboard-" + Guid.NewGuid());
         Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, "ملف عربي with spaces.mp4");
         File.WriteAllText(path, "clipboard interoperability check");
@@ -50,7 +50,7 @@ internal static class ClipboardProgram
 
     private static nint CreateOwner()
     {
-        var owner = CreateWindowEx(0, "STATIC", "BearDL clipboard checks", 0, 0, 0, 0, 0, (nint)(-3), 0, 0, 0);
+        var owner = CreateWindowEx(0, "STATIC", "CatDL clipboard checks", 0, 0, 0, 0, 0, (nint)(-3), 0, 0, 0);
         return owner != 0 ? owner : throw new Win32Exception(Marshal.GetLastWin32Error());
     }
 

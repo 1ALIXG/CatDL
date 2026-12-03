@@ -48,7 +48,7 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
-                            <Image Grid.Column="0" FlowDirection="LeftToRight" VerticalAlignment="Center" Width="20" Height="20" Source="/Assets/BearDL-Logo.png"/>
+                            <Image Grid.Column="0" FlowDirection="LeftToRight" VerticalAlignment="Center" Width="20" Height="20" Source="/Assets/CatDL-Logo.png"/>
 
                             <TextBlock x:Name="LblTitle" Grid.Column="1" Margin="12,0,6,0" VerticalAlignment="Center" Style="{ThemeResource CaptionTextBlockStyle}"/>
 
@@ -254,7 +254,7 @@
                 <nickvision:ViewStack x:Name="ViewStack" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                     <nickvision:ViewStack.Pages>
                         <StackPanel Margin="48,48,48,48" HorizontalAlignment="Stretch" Orientation="Vertical" Spacing="12">
-                            <Image FlowDirection="LeftToRight" HorizontalAlignment="Left" Width="64" Height="64" Source="/Assets/BearDL-Logo.png"/>
+                            <Image FlowDirection="LeftToRight" HorizontalAlignment="Left" Width="64" Height="64" Source="/Assets/CatDL-Logo.png"/>
 
                             <TextBlock x:Name="LblHomeTitle" HorizontalAlignment="Left" Style="{StaticResource PageHeadingStyle}"/>
 
@@ -657,7 +657,7 @@
                                     <Grid x:Name="ModernEmptyState" Grid.Row="3" Margin="16,4,16,12" Visibility="Collapsed">
                                         <Border Style="{StaticResource PageSurfaceStyle}" CornerRadius="16" Padding="24,20" MaxWidth="540" HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <StackPanel HorizontalAlignment="Center" Spacing="6">
-                                                <Image Source="/Assets/BearDL-Logo.png" Width="60" Height="60" HorizontalAlignment="Center" FlowDirection="LeftToRight"/>
+                                                <Image Source="/Assets/CatDL-Logo.png" Width="60" Height="60" HorizontalAlignment="Center" FlowDirection="LeftToRight"/>
 
                                                 <TextBlock x:Name="LblEmptyTitle" Margin="0,4,0,0" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center"/>
                                                 <TextBlock x:Name="LblEmptySubtitle" Style="{StaticResource SupportingTextStyle}" HorizontalAlignment="Center" TextAlignment="Center"/>

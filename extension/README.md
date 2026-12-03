@@ -1,9 +1,9 @@
 ![](resources/banner.png)
 
-This is the inherited Parabolic browser extension bundled with BearDL. It sends
+This is the inherited Parabolic browser extension bundled with CatDL. It sends
 links through the inherited `parabolic://` protocol; the installed application
 must be registered to handle it. The Firefox listing below belongs to the upstream
-extension. For BearDL application status, see [CURRENT_TASK.md](../docs/CURRENT_TASK.md).
+extension. For CatDL application status, see [CURRENT_TASK.md](../docs/CURRENT_TASK.md).
 
 # Features
 - **One-Click Capture**: Send the URL of your active tab to Parabolic instantly by clicking the Extension/Add-on icon.
@@ -13,7 +13,7 @@ extension. For BearDL application status, see [CURRENT_TASK.md](../docs/CURRENT_
 
 # Installation
 > [!NOTE]  
-> Use the local installation steps below for Chrome. This repository does not establish a separate BearDL Chrome Web Store listing.
+> Use the local installation steps below for Chrome. This repository does not establish a separate CatDL Chrome Web Store listing.
 #### Chrome Local Install
 1. Go to: `chrome://extensions`.
 2. Enable `Developer mode`.

@@ -5,11 +5,11 @@ param([int]$AppProcessId = 0)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
-if (-not ('BearDLWindowDpi' -as [type])) {
+if (-not ('CatDLWindowDpi' -as [type])) {
     Add-Type @'
 using System;
 using System.Runtime.InteropServices;
-public static class BearDLWindowDpi
+public static class CatDLWindowDpi
 {
     [DllImport("user32.dll")]
     public static extern uint GetDpiForWindow(IntPtr window);
@@ -36,7 +36,7 @@ $left = (Find-DialogElement 'BtnSingleRevertFilename').Current.BoundingRectangle
 $right = (Find-DialogElement 'TxtSingleSaveFolder').Current.BoundingRectangle.Right
 $failures = @()
 $thumbnailWidth = (Find-DialogElement 'ImgSingleThumbnail').Current.BoundingRectangle.Width
-$scale = [BearDLWindowDpi]::GetDpiForWindow($appProcess.MainWindowHandle) / 96.0
+$scale = [CatDLWindowDpi]::GetDpiForWindow($appProcess.MainWindowHandle) / 96.0
 $expectedThumbnailWidth = 150 * $scale
 if ($thumbnailWidth -lt ($expectedThumbnailWidth - 2)) {
     $failures += "Thumbnail is clipped (visible width $thumbnailWidth, expected $expectedThumbnailWidth)."

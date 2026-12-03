@@ -1,12 +1,12 @@
 <div dir="rtl" align="right">
 
-![BearDL](resources/banner.png)
+![CatDL](resources/banner.png)
 
-# بير دي إل
+# كات دي إل
 
 واجهة لتنزيل الوسائط بواسطة [yt-dlp](https://github.com/yt-dlp/yt-dlp)، مشتقة من [Parabolic](https://github.com/NickvisionApps/Parabolic)، مع تحسينات للعربية واتجاه RTL وحزم لويندوز وماك ولينكس.
 
-[الإصدارات](https://github.com/2-sa/BearDL/releases) · [المساهمة](CONTRIBUTING.md) · [دليل المشروع](docs/PROJECT_AND_COMMIT_GUIDE.md) · [حالة العمل](docs/CURRENT_TASK.md)
+[الإصدارات](https://github.com/1ALIXG/CatDL/releases) · [المساهمة](CONTRIBUTING.md) · [دليل المشروع](docs/PROJECT_AND_COMMIT_GUIDE.md) · [حالة العمل](docs/CURRENT_TASK.md)
 
 ## المميزات
 
@@ -17,34 +17,34 @@
 - تنزيل سريع بأفضل جودة دون صفحات التهيئة، مع دعم الروابط وقوائم التشغيل.
 - تحسينات عربية في النصوص والاتجاه والعناوين والحوارات والتمرير. يستخدم ويندوز واجهة <span dir="ltr">WinUI</span>، ويستخدم ماك ولينكس واجهة <span dir="ltr">GTK</span> مشتركة.
 
-يتضمن التطبيق أيضًا اختيار مجلد الحفظ من صفحة التنزيل السريع، والتنبيه قبل تكرار التنزيل مع خيار لتعطيله، وإغلاق إشعارات التطبيق بعد خمس ثوانٍ. نُشرت تحسينات التعريب الأخيرة في [2026.5.144](https://github.com/2-sa/BearDL/releases/tag/2026.5.144). أكد المستخدم سلامة النسخة الأخيرة وإصلاح مشكلتَي ويندوز والماك؛ راجع [حالة العمل](docs/CURRENT_TASK.md) للتفاصيل ومصدر التحقق. فحص المصدر ونجاح البناء الآلي لا يثبتان صحة الواجهة أثناء التشغيل.
+يتضمن التطبيق أيضًا اختيار مجلد الحفظ من صفحة التنزيل السريع، والتنبيه قبل تكرار التنزيل مع خيار لتعطيله، وإغلاق إشعارات التطبيق بعد خمس ثوانٍ. نُشرت تحسينات التعريب الأخيرة في الإصدار <code dir="ltr">2026.5.144</code>. أكد المستخدم سلامة النسخة الأخيرة وإصلاح مشكلتَي ويندوز والماك؛ راجع [حالة العمل](docs/CURRENT_TASK.md) للتفاصيل ومصدر التحقق. فحص المصدر ونجاح البناء الآلي لا يثبتان صحة الواجهة أثناء التشغيل.
 
 ## التنزيل والتثبيت
 
-نزّل حزم **BearDL** من [إصدارات هذا المستودع](https://github.com/2-sa/BearDL/releases). اختر الحزمة المناسبة لمعمارية جهازك:
+نزّل حزم **CatDL** من [إصدارات هذا المستودع](https://github.com/1ALIXG/CatDL/releases). اختر الحزمة المناسبة لمعمارية جهازك:
 
 | النظام | الحزم |
 | --- | --- |
-| ويندوز x64 | <code dir="ltr">BearDLSetup-x64.exe</code> أو <code dir="ltr">BearDLPortable-x64.zip</code> |
-| ويندوز ARM64 | <code dir="ltr">BearDLSetup-arm64.exe</code> أو <code dir="ltr">BearDLPortable-arm64.zip</code> |
-| ماك — أبل سيليكون | <code dir="ltr">BearDL-macOS-arm64.dmg</code> أو <code dir="ltr">BearDL-macOS-arm64.zip</code> |
-| ماك — إنتل | <code dir="ltr">BearDL-macOS-x64.dmg</code> أو <code dir="ltr">BearDL-macOS-x64.zip</code> |
-| لينكس x86_64 | <code dir="ltr">BearDL-linux-x86_64.flatpak</code> |
-| لينكس ARM64 | <code dir="ltr">BearDL-linux-aarch64.flatpak</code> |
+| ويندوز x64 | <code dir="ltr">CatDLSetup-x64.exe</code> أو <code dir="ltr">CatDLPortable-x64.zip</code> |
+| ويندوز ARM64 | <code dir="ltr">CatDLSetup-arm64.exe</code> أو <code dir="ltr">CatDLPortable-arm64.zip</code> |
+| ماك — أبل سيليكون | <code dir="ltr">CatDL-macOS-arm64.dmg</code> أو <code dir="ltr">CatDL-macOS-arm64.zip</code> |
+| ماك — إنتل | <code dir="ltr">CatDL-macOS-x64.dmg</code> أو <code dir="ltr">CatDL-macOS-x64.zip</code> |
+| لينكس x86_64 | <code dir="ltr">CatDL-linux-x86_64.flatpak</code> |
+| لينكس ARM64 | <code dir="ltr">CatDL-linux-aarch64.flatpak</code> |
 
-على ماك، افتح DMG واسحب <code dir="ltr">BearDL.app</code> إلى مجلد التطبيقات، أو فك ZIP وانقل التطبيق. تستهدف الحزم ماك 15 أو أحدث، وتستخدم توقيعًا محليًا دون توثيق أبل. بلاغ انهيار التشغيل السابق مغلق بتأكيد المستخدم؛ تفاصيله التاريخية في [حالة العمل](docs/CURRENT_TASK.md).
+على ماك، افتح DMG واسحب <code dir="ltr">CatDL.app</code> إلى مجلد التطبيقات، أو فك ZIP وانقل التطبيق. تستهدف الحزم ماك 15 أو أحدث، وتستخدم توقيعًا محليًا دون توثيق أبل. بلاغ انهيار التشغيل السابق مغلق بتأكيد المستخدم؛ تفاصيله التاريخية في [حالة العمل](docs/CURRENT_TASK.md).
 
 تحتاج حزمة لينكس إلى Flatpak وبيئة GNOME التي يشير إليها ملف الحزمة. تحتوي إصدارات ويندوز على الاعتمادات المجمّعة. ينشر الإصدار <code dir="ltr">SHA256SUMS.txt</code> لبصمات الحزم. ملفات إجراءات البناء مخرجات بناء، وقد لا تمثل إصدارًا منشورًا أو تحديثًا متاحًا داخل التطبيق.
 
-إصدارات Parabolic ونسخته على Flathub تخص المشروع الأصلي؛ لا تعتبرها بديلًا مطابقًا لحزم BearDL.
+إصدارات Parabolic ونسخته على Flathub تخص المشروع الأصلي؛ لا تعتبرها بديلًا مطابقًا لحزم CatDL.
 
 ## إضافة المتصفح
 
-راجع [تعليمات الإضافة](extension/README.md) للتثبيت والاستخدام. ترسل الإضافة الرابط إلى التطبيق عبر البروتوكول الموروث <code dir="ltr">parabolic://</code>؛ يلزم تطبيق مسجل لهذا البروتوكول. صفحة فايرفوكس المذكورة في دليل الإضافة تخص إضافة Parabolic الأصلية، ولا تعني وجود إصدار مستقل منشور باسم BearDL في المتجر.
+راجع [تعليمات الإضافة](extension/README.md) للتثبيت والاستخدام. ترسل الإضافة الرابط إلى التطبيق عبر البروتوكول الموروث <code dir="ltr">parabolic://</code>؛ يلزم تطبيق مسجل لهذا البروتوكول. صفحة فايرفوكس المذكورة في دليل الإضافة تخص إضافة Parabolic الأصلية، ولا تعني وجود إصدار مستقل منشور باسم CatDL في المتجر.
 
 ## صور الواجهات
 
-الصور التالية موروثة من المشروع الأصلي، وقد لا تعكس أحدث تعديلات BearDL أو واجهته العربية.
+الصور التالية موروثة من المشروع الأصلي، وقد لا تعكس أحدث تعديلات CatDL أو واجهته العربية.
 
 | واجهة ويندوز | واجهة لينكس وماك |
 | --- | --- |
